@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+color:white;
+overflow:hidden;
+font-family:'Inter',sans-serif;
+background:
+radial-gradient(circle at 30% 18%, rgba(0,180,255,.15), transparent 38%),
+radial-gradient(circle at 50% 50%, rgba(123,44,191,.08), transparent 60%),
+#081033;
+transition:background 2s ease;
+}
+
+.scene{
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+opacity:0;
+pointer-events:none;
+padding:0 60px;
+text-align:center;
+z-index:2;
+}
+
+.title{
+font-family:'Cormorant Garamond',serif;
+letter-spacing:3px;
+color:#E6F0FF;
+text-shadow:
+0 0 8px rgba(123,44,191,.8),
+0 0 18px rgba(183,80,200,.35);
+}
+
+.paragraph{
+max-width:900px;
+font-size:1.25rem;
+line-height:1.9;
+color:#C8D8FF;
+margin-bottom:18px;
+}
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:#6EE7FF;
+border-radius:50%;
+opacity:.8;
+box-shadow:0 0 4px #6EE7FF;
+animation:twinkle 6s infinite alternate;
+transition:box-shadow .6s ease, transform .6s ease;
+}
+
+
+@keyframes twinkle{
+from{opacity:.35}
+to{opacity:1}
+}
+
+.fadeBlack{
+position:fixed;
+inset:0;
+background:#060B25;
+pointer-events:none;
+opacity:0;
+z-index:3;
+}
+
+.buttonStyle{
+background:rgba(123,44,191,.25);
+border:1px solid rgba(183,80,200,.6);
+padding:12px 32px;
+letter-spacing:4px;
+border-radius:8px;
+transition:all .3s ease;
+color:#E6F0FF;
+}
+
+.buttonStyle:hover{
+background:rgba(183,80,200,.35);
+box-shadow:
+0 0 12px rgba(183,80,200,.5);
+}
+
+.line{
+width:120px;
+height:1px;
+background:rgba(183,80,200,.6);
+margin:25px 0;
+}
+
+.pulse{
+animation:pulse 2.8s infinite;
+color:#B750C8;
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.08)}
+}
+
+.final-glow{
+position:absolute;
+width:400px;
+height:400px;
+background:radial-gradient(circle, rgba(183,80,200,.25) 0%, transparent 60%);
+filter:blur(60px);
+z-index:1;
+pointer-events:none;
+}
+
+
+#space{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:1;
+}
+</style>
+</head>
+<body>
+     
+
+<div id="space"></div>
+<div class="fadeBlack" id="fadeLayer"></div>
+
+<div id="intro" class="scene opacity-100 pointer-events-auto">
+<h1 class="text-6xl title mb-6">Una vida contigo</h1>
+<p class="paragraph">¿Iniciamos la historia?</p>
+<div class="line"></div>
+<button id="enter" class="buttonStyle">ENTRAR</button>
+</div>
+
+
+<div id="scene1" class="scene">
+<h2 class="text-5xl title mb-6">Capítulo I</h2>
+<div class="line"></div>
+<p class="paragraph">Como empezar... Hemos pasado por tantas cosas que es difícil recordarlo todo...</p>
+<p class="paragraph">Pero lo que puedo decirte es que contigo, cada cosa es especial si te involucra a tí.</p>
+</div>
+
+<div id="scene2" class="scene">
+<h2 class="text-5xl title mb-6">Capítulo II</h2>
+<div class="line"></div>
+<p class="paragraph">Todos los detalles que me han hecho sonreír, que me han hecho sentirme bien, que me han hecho querer seguir adelante.</p>
+<p class="paragraph">Todo eso que haces por mí me hace sentirme la persona más feliz del mundo.</p>
+</div>
+
+<div id="scene3" class="scene">
+<h2 class="text-5xl title mb-6">Capítulo III</h2>
+<div class="line"></div>
+<p class="paragraph">¿Cómo describir lo que siento por ti?</p>
+<p class="paragraph">Es... complicado, al pasar tiempo contigo siempre es felicidad, calidez... es todo muy bonito.</p>
+</div>
+
+<div id="scene4" class="scene">
+<h2 class="text-5xl title mb-6">Capítulo IV</h2>
+<div class="line"></div>
+<p class="paragraph">Me encanta todo de ti, tu forma de ser, de hablar... todo sobre tí es perfecto.</p>
+<p class="paragraph">(Desearía ser como tú)</p>
+</div>
+
+<div id="scene5" class="scene">
+<h2 class="text-5xl title mb-6">Capítulo V</h2>
+<div class="line"></div>
+<p class="paragraph">Recuerdo ese 28 de junio como si fuera ayer...</p>
+<p class="paragraph">Ese día fue el comienzo de todo esto, el día que encontré a la persona que me hace sentirme mejor cada día... Te encontré a ti.</p>
+</div>
+
+<div id="scene6" class="scene">
+<h2 class="text-5xl title mb-6">Pausa</h2>
+<div class="line"></div>
+<p class="paragraph">Esto lo estoy escribiendo a las 4 de la mañana, solo para que sepas que eres el único que me hace desvelarme tanto <3</p>
+</div>
+
+<div id="scene10" class="scene">
+<h2 class="text-5xl title mb-6">Gracias</h2>
+<div class="line"></div>
+<p class="paragraph">Por siempre darme la oportunidad de intentarlo de nuevo.</p>
+<p class="paragraph">Por ser tan especial, tan increíble, tan perfecto para mí.</p>
+<p class="paragraph">Por todos los regalos que me has dado.</p>
+<p class="paragraph">Por simplemente estar a mi lado, por no abandonarme.</p>
+</div>
+
+<div id="scene11" class="scene">
+<div class="final-glow"></div>
+
+<h2 class="text-6xl title mb-6">Para tí, Oscar</h2>
+
+<div class="pulse text-6xl mb-6">❤</div>
+
+<p class="paragraph final-line">Perdón si no es el mejor regalo que podrías recibir.</p>
+<p class="paragraph final-line">Pero lo hice con todo mi corazón y mi amor por ti.</p>
+<p class="paragraph final-line">Espero que te guste... y que lo hayas disfrutado tanto como yo disfruté hacerlo.</p>
+<p class="paragraph final-line">Feliz día de San Valentin ❤️</p>
+<p class="paragraph final-line" id="repeatLine">(¿Lo repetimos el año que viene?)</p>
+</div>
+
+
+<button id="next" class="fixed bottom-10 left-1/2 -translate-x-1/2 buttonStyle hidden z-10">
+SIGUIENTE
+</button>
+
+<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+
+const space=document.getElementById('space')
+let stars=[]
+
+for(let i=0;i<80;i++){
+let s=document.createElement('div')
+s.classList.add('star')
+s.style.left=Math.random()*100+'%'
+s.style.top=Math.random()*100+'%'
+space.appendChild(s)
+stars.push(s)
+}
+
+function shiftStars(){
+stars.forEach(star=>{
+gsap.to(star,{
+left:Math.random()*100+'%',
+top:Math.random()*100+'%',
+duration:2,
+ease:"power1.inOut"
+})
+})
+}
+
+let scenes=[
+"scene1","scene2","scene3","scene4","scene5",
+"scene6","scene10","scene11" //iban a ser mas escenas pero no se ocurrieron mas cosas...
+]
+
+let current=-1
+let animating=false
+const music=document.getElementById("bgMusic")
+
+function fadeTo(target,duration){
+let start=music.volume
+let diff=target-start
+let steps=duration*60
+let step=0
+function animate(){
+step++
+music.volume=start+(diff*(step/steps))
+if(step<steps) requestAnimationFrame(animate)
+}
+animate()
+}
+
+function showScene(id){ //por algun motivo por el cual desconozco esto falla a veces, ocupo recordar arreglarlo antes de sacar esta mierda, tengo sueño
+let el=document.getElementById(id)
+el.style.pointerEvents="auto"
+gsap.to(el,{opacity:1,duration:1.1})
+}
+
+function hideScene(id){
+let el=document.getElementById(id)
+el.style.pointerEvents="none"
+gsap.to(el,{opacity:0,duration:.5})
+}
+function formHeart() {
+    const centerX = window.innerWidth / 2
+    const centerY = window.innerHeight / 2 - 80
+    const scale = 18
+    const spread = 1.25
+
+    let heartPoints = []
+
+    for (let t = 0; t < Math.PI * 2; t += 0.12) {
+        let x = 16 * Math.pow(Math.sin(t), 3)
+        let y =
+            13 * Math.cos(t) -
+            5 * Math.cos(2 * t) -
+            2 * Math.cos(3 * t) -
+            Math.cos(4 * t)
+
+        heartPoints.push({
+            x: centerX + (x * scale * spread),
+            y: centerY - (y * scale)
+        })
+    }
+
+    stars.forEach((star, i) => {
+        let point = heartPoints[i % heartPoints.length]
+
+        gsap.to(star, {
+            left: point.x + "px",
+            top: point.y + "px",
+            duration: 3.5,
+            ease: "power3.inOut"
+        })
+    })
+}
+
+function heartGlow(){
+    stars.forEach((star,i)=>{
+        gsap.to(star,{
+            boxShadow:"0 0 10px #6EE7FF, 0 0 20px #7B2CBF, 0 0 35px #B750C8",
+            scale:1.8,
+            opacity:1,
+            duration:1.2,
+            delay:Math.random() * 0.5
+
+        })
+
+        gsap.to(star,{
+            scale:1.4,
+            repeat:-1,
+            yoyo:true,
+            duration:1.8,
+            ease:"sine.inOut",
+            delay:1
+        })
+    })
+}
+
+
+
+
+function transition(nextIndex){
+if(animating)return
+animating=true
+
+gsap.to("#fadeLayer",{opacity:.7,duration:.5,onComplete:()=>{
+
+if(current>=0)hideScene(scenes[current])
+
+setTimeout(()=>{
+current=nextIndex
+showScene(scenes[current])
+shiftStars()
+
+if(current === scenes.length-1){
+    document.getElementById("next").style.display="none"
+    fadeTo(0.20,4)
+    document.body.style.background="#0E1A5A"
+
+    setTimeout(()=>{
+        formHeart()
+    setTimeout(()=>{
+        heartGlow()
+    },3500)
+},800)
+
+
+    gsap.from(".final-line:not(#repeatLine)",{
+        opacity:0,
+        y:20,
+        stagger:1.2,
+        duration:1.5,
+        ease:"power2.out"
+    })
+    gsap.from("#repeatLine",{
+        opacity:0,
+        y:20,
+        textShadow:"0 0 8px #B750C8, 0 0 18px #B750C8",
+        duration:1.8,
+        delay:9,
+        ease:"power2.out"
+    })
+
+}
+
+
+
+gsap.to("#fadeLayer",{opacity:0,duration:.6,onComplete:()=>{
+animating=false
+}})
+},350)
+
+}})
+}
+
+document.getElementById("enter").addEventListener("click",()=>{
+music.volume=0
+music.play().catch(()=>{})
+fadeTo(0.12,6)
+
+gsap.to("#intro",{opacity:0,duration:1,onComplete:()=>{
+document.getElementById("intro").style.pointerEvents="none"
+document.getElementById("next").style.display="block"
+transition(0)
+}})
+})
+
+document.getElementById("next").addEventListener("click",()=>{
+if(current<scenes.length-1){
+transition(current+1)
+}
+})
+
+})
+</script>
+
+</body>
+</html>
